@@ -1,0 +1,19 @@
+{
+  "architecture": "SEResNet_2D",
+  "num_classes": 2,
+  "in_channels": 3,
+  "dropout_rate": 0.5,
+  "label_smoothing": 0.1,
+  "batch_size": 64,
+  "num_epochs": 15,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.001,
+  "shuffle_buffer_size": 5000,
+  "seed": 42,
+  "total_parameters": 1338402,
+  "trainable_parameters": 1338402,
+  "class_weights": [
+    1.0,
+    1.0
+  ]
+}

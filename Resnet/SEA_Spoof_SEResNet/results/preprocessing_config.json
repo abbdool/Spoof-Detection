@@ -1,0 +1,22 @@
+{
+  "dataset_name": "Jack-ppkdczgx/SEA-Spoof",
+  "language": "id",
+  "samples_per_class": {
+    "train": 15000,
+    "validation": null,
+    "evaluation": null
+  },
+  "target_sr": 16000,
+  "n_mels": 80,
+  "n_fft": 400,
+  "hop_length": 160,
+  "in_channels": 3,
+  "max_duration_sec": 7.5,
+  "max_samples": 120000,
+  "expected_time_frames": 751,
+  "normalization": "per_utterance_cmvn",
+  "label_map": {
+    "bonafide": 0,
+    "spoof": 1
+  }
+}

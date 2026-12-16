@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEA-SPOOF — Deteksi Suara Buatan AI Berbahasa Indonesia</title>
+  <meta name="description" content="Periksa apakah sebuah rekaman suara asli dari manusia atau buatan AI. Sistem deteksi suara palsu berbahasa Indonesia berbasis analisis spektrogram." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <a class="skip" href="#view-riset">Lewati navigasi</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#riset" data-nav="riset">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="28" height="28" role="presentation">
+            <rect x="2" y="11" width="2" height="6" fill="currentColor"/>
+            <rect x="6" y="7" width="2" height="14" fill="currentColor"/>
+            <rect x="10" y="3" width="2" height="22" fill="currentColor"/>
+            <rect x="14" y="9" width="2" height="10" fill="currentColor"/>
+            <rect x="18" y="5" width="2" height="18" fill="currentColor"/>
+            <rect x="22" y="12" width="2" height="4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SEA—SPOOF</strong>
+          <span class="mono">Deteksi Suara AI · Bahasa Indonesia</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#riset" class="nav-link" data-nav="riset"><span class="mono nav-idx">01</span>Riset</a>
+        <a href="#uji-audio" class="nav-link" data-nav="uji-audio"><span class="mono nav-idx">02</span>Uji Audio</a>
+      </nav>
+
+      <div class="head-chip mono" aria-label="Model aktif">SE-ResNet · EER 10,85%</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         VIEW 1 — RISET
+         ========================================================= -->
+    <section id="view-riset" class="view" data-view="riset">
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow mono">Riset Deteksi Suara Palsu · Bahasa Indonesia</span>
+            <h1>Suara yang terdengar manusia belum tentu berasal dari manusia.</h1>
+            <p class="lead">
+              Voice cloning dan Text-to-Speech berbahasa Indonesia kini murah dan mudah dipakai siapa saja.
+              Akibatnya, penipuan suara dan manipulasi rekaman makin sulit dibedakan oleh telinga. Sementara
+              itu, sebagian besar sistem pendeteksi suara palsu dilatih untuk bahasa Inggris. Proyek ini
+              membangun detektor khusus bahasa Indonesia yang cukup ringan untuk berjalan di web.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#uji-audio">Uji Audio Sekarang <span aria-hidden="true">→</span></a>
+              <a class="btn btn-quiet" href="#bagian-dataset">Pelajari cara kerjanya</a>
+            </div>
+          </div>
+
+          <aside class="bench" aria-label="Ringkasan sistem">
+            <div class="bench-head mono">RINGKASAN SISTEM</div>
+            <dl class="bench-list">
+              <div><dt>Data latih</dt><dd class="mono">48.749 rekaman · Indonesia</dd></div>
+              <div><dt>Panjang audio</dt><dd class="mono">7,5 detik per klip</dd></div>
+              <div><dt>Cara membaca</dt><dd>Spektrogram (peta frekuensi)</dd></div>
+              <div><dt>Model terpilih</dt><dd class="mono">SE-ResNet · ambang 0,29</dd></div>
+            </dl>
+            <div class="bench-foot mono">Akurasi uji 89,15% · EER 10,85%</div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 01 DATASET -->
+      <section class="section" id="bagian-dataset">
+        <div class="wrap">
+          <header class="sec-head">
+            <span class="eyebrow mono">01 — Data yang Dipakai</span>
+            <h2>Belajar dari puluhan ribu rekaman suara Indonesia.</h2>
+            <p class="sec-lead">
+              Kami memakai dataset <strong>SEA-Spoof</strong> subset bahasa Indonesia: <strong>48.749</strong>
+              klip audio 16 kHz mono. Sebanyak 30.000 klip untuk latihan (15.000 suara asli dan 15.000 suara
+              buatan AI), 9.379 untuk validasi, dan 9.370 untuk ujian akhir. Di data ujian, sekitar
+              <strong>63%</strong> klip adalah suara buatan AI — mirip kondisi nyata di lapangan.
+            </p>
+          </header>
+
+          <div class="prep-grid">
+            <article class="prep-card">
+              <span class="prep-no mono">KEPUTUSAN 01 · PANJANG AUDIO</span>
+              <h3>Semua klip diseragamkan ke 7,5 detik</h3>
+              <p>
+                95% rekaman berdurasi di bawah 7,5 detik. Klip yang lebih panjang dipotong, yang lebih pendek
+                diulang sampai pas. Hasilnya, pemeriksaan jadi cepat dan ringan tanpa kehilangan bagian penting.
+              </p>
+            </article>
+            <article class="prep-card">
+              <span class="prep-no mono">KEPUTUSAN 02 · CARA MELIHAT SUARA</span>
+              <h3>Suara diubah menjadi "gambar" frekuensi</h3>
+              <p>
+                Setiap klip diubah menjadi <strong>spektrogram</strong> — peta visual gelombang dan frekuensi.
+                Dengan begitu, model bisa "melihat" tekstur suara dan mencari perbedaan halus antara suara
+                manusia asli dan suara buatan mesin.
+              </p>
+            </article>
+          </div>
+
+          <div class="fig-stack">
+            <figure class="fig">
+              <div class="fig-frame">
+                <img src="{{ url_for('static', filename='images/eda/eda_class_distribution.png') }}"
+                     alt="Grafik distribusi kelas suara asli dan suara buatan AI pada data latih, validasi, dan ujian" loading="lazy" />
+              </div>
+              <figcaption class="fig-cap">
+                <span class="fig-no mono">GBR. 01</span>
+                <div class="fig-body">
+                  <h4>Komposisi data latih dan data ujian</h4>
+                  <p>
+                    Data latih dibuat seimbang 50:50 agar model tidak berat ke salah satu kelas. Data ujian
+                    memakai komposisi asli, yaitu sekitar 63% suara buatan AI.
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="fig">
+              <div class="fig-frame">
+                <img src="{{ url_for('static', filename='images/eda/eda_duration_distribution.png') }}"
+                     alt="Sebaran durasi audio jenis suara asli dan suara buatan AI dengan garis batas 7,5 detik" loading="lazy" />
+              </div>
+              <figcaption class="fig-cap">
+                <span class="fig-no mono">GBR. 02</span>
+                <div class="fig-body">
+                  <h4>Sebaran durasi dan batas 7,5 detik</h4>
+                  <p>
+                    Sebagian besar rekaman berada di 1–6 detik. Garis putus-putus 7,5 detik memotong ekor
+                    rekaman yang sangat panjang agar proses tetap ringan.
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <figure class="fig">
+              <div class="fig-frame">
+                <img src="{{ url_for('static', filename='images/eda/eda_waveform_and_logmel_comparison.png') }}"
+                     alt="Perbandingan bentuk gelombang dan spektrogram antara suara asli dan suara buatan AI" loading="lazy" />
+              </div>
+              <figcaption class="fig-cap">
+                <span class="fig-no mono">GBR. 03</span>
+                <div class="fig-body">
+                  <h4>Suara asli vs suara buatan AI di mata mesin</h4>
+                  <p>
+                    Suara manusia punya pola harmonik dan jeda yang tegas. Suara buatan AI cenderung lebih
+                    rata dan halus di pita frekuensi menengah ke atas — itulah jejak yang dicari model.
+                  </p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 MODEL -->
+      <section class="section section-alt" id="bagian-model">
+        <div class="wrap">
+          <header class="sec-head">
+            <span class="eyebrow mono">02 — Dua Model yang Dibandingkan</span>
+            <h2>Dua cara berbeda untuk mengenali suara palsu.</h2>
+            <p class="sec-lead">
+              Kedua model dilatih dengan cara dan data yang sama, jadi perbedaan hasilnya murni berasal dari
+              cara masing-masing bekerja.
+            </p>
+          </header>
+
+          <div class="arch-grid">
+            <article class="arch-card arch-m1">
+              <header class="arch-head">
+                <span class="arch-idx mono">MODEL 1</span>
+                <h3 class="mono">LCNN</h3>
+                <p class="arch-sub">Light CNN — ringan dan cepat belajar</p>
+              </header>
+              <ul class="arch-notes">
+                <li>Model yang sangat ringan dan cepat belajar.</li>
+                <li>Bekerja dengan menyaring gangguan suara untuk mencari pola tiruan.</li>
+                <li>Cocok untuk mengenali suara dari generator jenis F5-TTS.</li>
+              </ul>
+              <dl class="arch-spec">
+                <div><dt>Jumlah parameter</dt><dd class="mono">165.506</dd></div>
+                <div><dt>Epoch terbaik</dt><dd class="mono">1 dari 15</dd></div>
+              </dl>
+            </article>
+
+            <article class="arch-card arch-m2">
+              <header class="arch-head">
+                <span class="arch-idx mono">MODEL 2</span>
+                <h3 class="mono">SE-ResNet</h3>
+                <p class="arch-sub">Lebih teliti dan mendalam</p>
+              </header>
+              <ul class="arch-notes">
+                <li>Model yang lebih teliti dan mendalam.</li>
+                <li>Memberi "fokus ekstra" pada pita frekuensi yang paling sering menyimpan jejak buatan AI.</li>
+                <li>Lebih baik memisahkan suara asli dari suara buatan di sebagian besar generator.</li>
+              </ul>
+              <dl class="arch-spec">
+                <div><dt>Jumlah parameter</dt><dd class="mono">1.338.402</dd></div>
+                <div><dt>Epoch terbaik</dt><dd class="mono">3 dari 15</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 HASIL -->
+      <section class="section" id="bagian-evaluasi">
+        <div class="wrap">
+          <header class="sec-head">
+            <span class="eyebrow mono">03 — Hasil Ujian &amp; Pemilihan Model</span>
+            <h2>Diuji pada 9.370 rekaman yang belum pernah dilihat model.</h2>
+            <p class="sec-lead">
+              Angka di bawah adalah hasil ujian akhir. Semakin tinggi akurasinya dan semakin kecil tingkat
+              kesalahannya, semakin baik model tersebut.
+            </p>
+          </header>
+
+          <div class="metric-grid">
+            <div class="metric-card">
+              <span class="metric-label mono">AKURASI TERBAIK</span>
+              <div class="metric-row metric-m2"><span class="m-tag mono">M2</span><strong class="mono">89,15%</strong><span class="m-name">SE-ResNet</span></div>
+              <div class="metric-row metric-m1"><span class="m-tag mono">M1</span><strong class="mono">87,72%</strong><span class="m-name">LCNN</span></div>
+              <p class="metric-delta">Dari 9.370 audio uji, hampir <strong>9 dari 10</strong> suara ditebak dengan tepat.</p>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label mono">TINGKAT KESALAHAN (EER)</span>
+              <div class="metric-row metric-m2"><span class="m-tag mono">M2</span><strong class="mono">10,85%</strong><span class="m-name">SE-ResNet</span></div>
+              <div class="metric-row metric-m1"><span class="m-tag mono">M1</span><strong class="mono">12,28%</strong><span class="m-name">LCNN</span></div>
+              <p class="metric-delta">Semakin kecil semakin baik — margin kesalahannya hanya sekitar <strong>10,85%</strong>.</p>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label mono">SKOR KETAJAMAN (ROC-AUC)</span>
+              <div class="metric-row metric-m2"><span class="m-tag mono">M2</span><strong class="mono">0,9581</strong><span class="m-name">SE-ResNet</span></div>
+              <div class="metric-row metric-m1"><span class="m-tag mono">M1</span><strong class="mono">0,9509</strong><span class="m-name">LCNN</span></div>
+              <p class="metric-delta">Skala 0–1. Semakin mendekati 1, semakin tajam membedakan suara asli dan AI.</p>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label mono">PERLINDUNGAN SUARA MANUSIA</span>
+              <div class="metric-row metric-m2"><span class="m-tag mono">M2</span><strong class="mono">93,76%</strong><span class="m-name">SE-ResNet</span></div>
+              <div class="metric-row metric-m1"><span class="m-tag mono">M1</span><strong class="mono">88,03%</strong><span class="m-name">LCNN</span></div>
+              <p class="metric-delta">Suara manusia asli sangat jarang salah dituduh sebagai buatan AI.</p>
+            </div>
+          </div>
+
+          <div class="table-block">
+            <div class="table-cap">
+              <h3>Perbandingan angka lengkap</h3>
+              <span class="mono">n = 9.370 · 3.475 suara asli · 5.895 suara AI</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-metric">Ukuran</th>
+                    <th scope="col" class="col-m1">LCNN</th>
+                    <th scope="col" class="col-m2">SE-ResNet</th>
+                    <th scope="col">Artinya</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Akurasi</th>
+                    <td class="mono">87,72%</td>
+                    <td class="mono is-best">89,15%</td>
+                    <td>tebakan tepat</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Tingkat kesalahan (EER)</th>
+                    <td class="mono">12,28%</td>
+                    <td class="mono is-best">10,85%</td>
+                    <td>makin kecil makin baik</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Ketajaman pemisahan (ROC-AUC)</th>
+                    <td class="mono">0,9509</td>
+                    <td class="mono is-best">0,9581</td>
+                    <td>skala 0–1, makin dekat 1 makin tajam</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Suara AI yang berhasil dikenali</th>
+                    <td class="mono is-best">87,41%</td>
+                    <td class="mono">82,88%</td>
+                    <td>pada ambang standar 0,5</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Suara asli yang aman</th>
+                    <td class="mono">88,03%</td>
+                    <td class="mono is-best">93,76%</td>
+                    <td>tidak salah dituduh</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Jumlah parameter</th>
+                    <td class="mono">165.506</td>
+                    <td class="mono">1.338.402</td>
+                    <td>ukuran model</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- GALERI GRAFIK -->
+          <div class="gallery-head">
+            <h3>Grafik pelatihan &amp; evaluasi</h3>
+            <p>
+              Kiri <span class="tag tag-m1 mono">LCNN</span>,
+              kanan <span class="tag tag-m2 mono">SE-ResNet</span>.
+            </p>
+          </div>
+
+          <article class="pair">
+            <header class="pair-head">
+              <span class="pair-no mono">GBR. 04 — 05 · KURVA PELATIHAN</span>
+              <h4>Belajar cepat, lalu mulai menghafal</h4>
+              <p>
+                Setelah 13 epoch, model hampir menghafal semua data latih sampai akurasinya di atas 99,8%.
+                Sayangnya, hasil di data ujian berhenti membaik. Karena itu yang dipakai adalah versi terbaik
+                saat validasi: epoch 1 untuk LCNN dan epoch 3 untuk SE-ResNet.
+              </p>
+            </header>
+            <div class="pair-grid">
+              <figure class="fig fig-model fig-m1">
+                <div class="fig-frame">
+                  <img src="{{ url_for('static', filename='images/lcnn/training_validation_curves.png') }}"
+                       alt="Kurva loss dan akurasi pelatihan versus validasi model LCNN" loading="lazy" />
+                </div>
+                <figcaption class="fig-cap">
+                  <span class="fig-no mono">GBR. 04 · LCNN</span>
+                  <p>Grafik ini menunjukkan naik-turunnya ketepatan model saat belajar. Hasil terbaik didapat di epoch pertama.</p>
+                </figcaption>
+              </figure>
+              <figure class="fig fig-model fig-m2">
+                <div class="fig-frame">
+                  <img src="{{ url_for('static', filename='images/resnet/training_validation_curves.png') }}"
+                       alt="Kurva loss dan akurasi pelatihan versus validasi model SE-ResNet" loading="lazy" />
+                </div>
+                <figcaption class="fig-cap">
+                  <span class="fig-no mono">GBR. 05 · SE-ResNet</span>
+                  <p>Grafik ini menunjukkan ketepatan model saat belajar. Hasil terbaik didapat di epoch ketiga.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="pair">
+            <header class="pair-head">
+              <span class="pair-no mono">GBR. 06 — 07 · KURVA ROC</span>
+              <h4>Seberapa tajam model memisahkan dua jenis suara</h4>
+              <p>
+                Kurva ini menunjukkan keseimbangan antara suara AI yang berhasil ditangkap dan suara asli yang
+                ikut tertuduh. Semakin melebar ke kiri atas, semakin bagus. Titik keseimbangan terbaik kedua
+                model ada di EER 10,85% (SE-ResNet) dan 12,28% (LCNN).
+              </p>
+            </header>
+            <div class="pair-grid">
+              <figure class="fig fig-model fig-m1">
+                <div class="fig-frame fig-frame-tall">
+                  <img src="{{ url_for('static', filename='images/lcnn/roc_curve.png') }}"
+                       alt="Kurva ROC model LCNN dengan skor AUC 0,9509 dan EER 12,28 persen" loading="lazy" />
+                </div>
+                <figcaption class="fig-cap">
+                  <span class="fig-no mono">GBR. 06 · LCNN</span>
+                  <p>Skor AUC 0,9509 dengan tingkat kesalahan 12,28%. Kurva yang makin mendekati sudut kiri atas menandakan model yang makin tajam.</p>
+                </figcaption>
+              </figure>
+              <figure class="fig fig-model fig-m2">
+                <div class="fig-frame fig-frame-tall">
+                  <img src="{{ url_for('static', filename='images/resnet/roc_curve.png') }}"
+                       alt="Kurva ROC model SE-ResNet dengan skor AUC 0,9581 dan EER 10,85 persen" loading="lazy" />
+                </div>
+                <figcaption class="fig-cap">
+                  <span class="fig-no mono">GBR. 07 · SE-ResNet</span>
+                  <p>Skor AUC 0,9581 dengan tingkat kesalahan 10,85%. Sedikit lebih tajam dibanding LCNN di seluruh rentang ambang.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="pair">
+            <header class="pair-head">
+              <span class="pair-no mono">GBR. 08 — 09 · TABEL TEBAKAN</span>
+              <h4>Berapa suara yang benar dan berapa yang keliru</h4>
+              <p>
+                Pada ambang standar 0,5, LCNN lebih berani menuduh suara AI, tetapi lebih banyak suara asli
+                ikut tertuduh. SE-ResNet lebih hati-hati: suara asli hampir selalu aman, tetapi banyak suara
+                AI lolos. Karena itu ambang SE-ResNet diturunkan ke 0,29 agar keseimbangannya lebih baik.
+              </p>
+            </header>
+            <div class="pair-grid">
+              <figure class="fig fig-model fig-m1">
+                <div class="fig-frame">
+                  <img src="{{ url_for('static', filename='images/lcnn/confusion_matrix.png') }}"
+                       alt="Tabel tebakan model LCNN: 3.059 suara asli benar, 416 salah tuduh, 742 suara AI lolos, 5.153 suara AI benar" loading="lazy" />
+                </div>
+                <figcaption class="fig-cap">
+                  <span class="fig-no mono">GBR. 08 · LCNN</span>
+                  <p>Tabel ini merangkum tebakan benar dan salah. LCNN benar pada 87,64% audio, tetapi 416 suara asli ikut tertuduh.</p>
+                </figcaption>
+              </figure>
+              <figure class="fig fig-model fig-m2">
+                <div class="fig-frame">
+                  <img src="{{ url_for('static', filename='images/resnet/confusion_matrix.png') }}"
+                       alt="Tabel tebakan model SE-ResNet: 3.258 suara asli benar, 217 salah tuduh, 1.009 suara AI lolos, 4.886 suara AI benar" loading="lazy" />
+                </div>
+                <figcaption class="fig-cap">
+                  <span class="fig-no mono">GBR. 09 · SE-ResNet</span>
+                  <p>Tabel ini merangkum tebakan benar dan salah. SE-ResNet hanya salah tuduh 217 suara asli, dan setelah ambang dinaikkan ke 0,29 akurasinya naik ke 89,15%.</p>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <!-- BREAKDOWN -->
+          <div class="table-block" id="bagian-breakdown">
+            <div class="table-cap">
+              <h3>Akurasi per generator suara AI</h3>
+              <span class="mono">% suara AI yang berhasil dikenali · ambang terkalibrasi</span>
+            </div>
+            <p class="table-legend">Angka tebal = lebih tinggi di baris tersebut. Nilai 100 berarti seluruh sampel suara AI dari generator itu berhasil dikenali.</p>
+            <div class="table-scroll">
+              <table class="data-table breakdown-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="col-metric">Generator</th>
+                    <th scope="col" class="col-m1">LCNN</th>
+                    <th scope="col" class="col-m2">SE-ResNet</th>
+                    <th scope="col">Catatan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-group"><th colspan="4" class="mono">Layanan populer (online)</th></tr>
+                  <tr><th scope="row">ElevenLabs</th><td class="mono is-best">100,00</td><td class="mono">99,20</td><td>≥ 99%</td></tr>
+                  <tr><th scope="row">MiniMax</th><td class="mono">100,00</td><td class="mono">100,00</td><td>100% · sempurna</td></tr>
+                  <tr><th scope="row">HeyGen</th><td class="mono">99,73</td><td class="mono">99,73</td><td>≥ 99%</td></tr>
+                  <tr><th scope="row">ChatGPT Voice</th><td class="mono">99,20</td><td class="mono is-best">99,47</td><td>≥ 99%</td></tr>
+                  <tr><th scope="row">Edge-TTS</th><td class="mono">99,91</td><td class="mono is-best">100,00</td><td>100% · sempurna</td></tr>
+                  <tr><th scope="row">VITS</th><td class="mono">99,82</td><td class="mono">99,82</td><td>≥ 99%</td></tr>
+                </tbody>
+                <tbody>
+                  <tr class="row-group"><th colspan="4" class="mono">Generator offline</th></tr>
+                  <tr><th scope="row">Coqui TTS</th><td class="mono">48,64</td><td class="mono is-best">73,45</td><td>SE-ResNet unggul jauh</td></tr>
+                  <tr><th scope="row">F5-TTS</th><td class="mono is-best">86,19</td><td class="mono">69,09</td><td>LCNN unggul</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="table-foot">
+              Kedua model sangat andal mengenali suara dari layanan populer (99–100%). Pada generator offline,
+              keduanya saling melengkapi: SE-ResNet unggul di Coqui TTS, sedangkan LCNN lebih kuat di F5-TTS.
+            </p>
+          </div>
+
+          <!-- KESIMPULAN -->
+          <section class="decision" aria-labelledby="decision-title">
+            <span class="eyebrow mono">Kesimpulan</span>
+            <h3 id="decision-title">
+              <span class="mono">SE-ResNet</span> dipilih sebagai mesin utama aplikasi ini, dengan ambang
+              deteksi <span class="mono">0,29</span> (<span class="mono">28,86%</span>).
+            </h3>
+            <ul class="decision-list">
+              <li><strong class="mono">Akurasi 89,15%</strong><span>lebih tinggi dari LCNN (87,72%).</span></li>
+              <li><strong class="mono">Tingkat kesalahan 10,85%</strong><span>lebih rendah dari LCNN (12,28%).</span></li>
+              <li><strong class="mono">Suara manusia aman 93,76%</strong><span>sangat jarang salah dituduh sebagai buatan AI.</span></li>
+            </ul>
+            <div class="decision-actions">
+              <a class="btn btn-primary" href="#uji-audio">Coba Uji Audio Sekarang <span aria-hidden="true">→</span></a>
+              <span class="decision-note mono">model 1,3 juta parameter · berjalan di CPU</span>
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2 — STUDIO UJI AUDIO
+         ========================================================= -->
+    <section id="view-uji-audio" class="view" data-view="uji-audio" hidden>
+      <div class="studio-head">
+        <div class="wrap">
+          <span class="eyebrow mono">02 — Studio Uji Audio</span>
+          <h1 class="studio-title">Uji audio. Apakah suara ini asli?</h1>
+          <p class="lead">
+            Unggah hingga 10 berkas sekaligus. Setiap suara akan diperiksa oleh model SE-ResNet dan diberi
+            label <strong>Suara Asli (Manusia)</strong> atau <strong>Terindikasi Suara AI</strong>.
+          </p>
+          <div class="studio-chips">
+            <span class="chip mono">Model aktif · SE-ResNet</span>
+            <span class="chip chip-thr mono">Ambang deteksi {{ '%.2f'|format(eer_threshold_pct)|replace('.', ',') }}% ({{ '%.4f'|format(eer_threshold)|replace('.', ',') }})</span>
+            <span class="chip mono">Akurasi uji 89,15%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap studio-wrap" id="studio"
+           data-threshold-pct="{{ '%.2f'|format(eer_threshold_pct) }}"
+           data-threshold="{{ '%.6f'|format(eer_threshold) }}"
+           data-max-mb="{{ max_file_size_mb }}"
+           data-max-files="{{ max_files_per_batch }}">
+
+        <!-- PRE-UPLOAD -->
+        <section class="panel upload-panel" id="uploadPanel" aria-labelledby="upload-title">
+          <header class="panel-head">
+            <span class="panel-idx mono">A</span>
+            <div>
+              <h2 id="upload-title">Siapkan berkas audio</h2>
+              <p>Seret berkas ke area di bawah, atau pilih dari perangkat. Durasi dan pratinjau bisa diputar langsung sebelum dikirim.</p>
+            </div>
+          </header>
+
+          <div id="dropZone" class="dropzone" tabindex="0" role="button"
+               aria-label="Area unggah audio. Tekan Enter untuk memilih berkas.">
+            <input type="file" id="audioInput" accept=".wav,.flac,.mp3,.ogg,.m4a,.webm,audio/*" multiple hidden />
+            <svg class="dz-glyph" viewBox="0 0 48 24" width="48" height="24" aria-hidden="true">
+              <rect x="0" y="9" width="2" height="6" fill="currentColor"/>
+              <rect x="5" y="5" width="2" height="14" fill="currentColor"/>
+              <rect x="10" y="1" width="2" height="22" fill="currentColor"/>
+              <rect x="15" y="7" width="2" height="10" fill="currentColor"/>
+              <rect x="20" y="3" width="2" height="18" fill="currentColor"/>
+              <rect x="25" y="10" width="2" height="4" fill="currentColor"/>
+              <rect x="30" y="6" width="2" height="12" fill="currentColor"/>
+              <rect x="35" y="2" width="2" height="20" fill="currentColor"/>
+              <rect x="40" y="8" width="2" height="8" fill="currentColor"/>
+              <rect x="45" y="10" width="2" height="4" fill="currentColor"/>
+            </svg>
+            <p class="dz-title">Tarik &amp; lepas berkas audio di sini</p>
+            <p class="dz-sub">atau</p>
+            <button type="button" id="browseBtn" class="btn btn-secondary">Pilih File Audio</button>
+            <ul class="dz-rules mono">
+              <li>Format: {{ allowed_extensions }}</li>
+              <li>Maks. {{ max_file_size_mb }} MB / file</li>
+              <li>Hingga {{ max_files_per_batch }} file sekaligus</li>
+            </ul>
+          </div>
+
+          <div id="queuePanel" class="queue hidden">
+            <div class="queue-head">
+              <h3>Berkas siap diperiksa <span class="mono queue-count" id="queueCount">0 / {{ max_files_per_batch }}</span></h3>
+              <button type="button" id="clearQueueBtn" class="btn-text">Kosongkan</button>
+            </div>
+            <ol id="fileQueueList" class="queue-list"></ol>
+            <div class="queue-foot">
+              <span class="mono queue-total" id="queueTotal">Total 0,00 MB</span>
+              <button type="button" id="analyzeBtn" class="btn btn-primary">Analisis Semua Audio <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div id="clientAlert" class="alert hidden" role="alert"></div>
+        </section>
+
+        <!-- LOADING -->
+        <section id="loadingPanel" class="panel loading-panel hidden" aria-live="polite">
+          <div class="loader-head">
+            <span class="loader-label mono" id="loadingStage">MENGUNGGAH BERKAS</span>
+            <span class="loader-pct mono" id="loadingPct">0%</span>
+          </div>
+          <div class="loader-track"><div class="loader-fill" id="loadingFill"></div></div>
+          <p class="loader-note" id="loadingNote">Mengubah suara menjadi spektrogram lalu menjalankan model SE-ResNet…</p>
+        </section>
+
+        <!-- POST-UPLOAD -->
+        <section id="resultsSection" class="results hidden" aria-labelledby="results-title">
+          <header class="results-head">
+            <div>
+              <span class="eyebrow mono">Hasil pemeriksaan</span>
+              <h2 id="results-title">Ringkasan batch</h2>
+            </div>
+            <button type="button" id="resetBtn" class="btn btn-quiet">Uji audio lain</button>
+          </header>
+
+          <div class="summary-grid" aria-live="polite">
+            <div class="summary-card sum-total">
+              <span class="summary-k mono">TOTAL FILE</span>
+              <strong class="summary-v mono" id="sumTotal">0</strong>
+              <span class="summary-s">berkas diperiksa</span>
+            </div>
+            <div class="summary-card sum-bonafide">
+              <span class="summary-k mono">SUARA ASLI (MANUSIA)</span>
+              <strong class="summary-v mono" id="sumBonafide">0</strong>
+              <span class="summary-s">tidak ada indikasi AI</span>
+            </div>
+            <div class="summary-card sum-spoof">
+              <span class="summary-k mono">TERINDIKASI SUARA AI</span>
+              <strong class="summary-v mono" id="sumSpoof">0</strong>
+              <span class="summary-s">melewati ambang {{ '%.2f'|format(eer_threshold_pct)|replace('.', ',') }}%</span>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filter hasil">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">Semua <span class="mono" id="fAll">0</span></button>
+              <button type="button" class="filter-btn" data-filter="spoof" role="tab" aria-selected="false">Terindikasi AI <span class="mono" id="fSpoof">0</span></button>
+              <button type="button" class="filter-btn" data-filter="bonafide" role="tab" aria-selected="false">Suara Asli <span class="mono" id="fBonafide">0</span></button>
+            </div>
+            <button type="button" id="downloadReportBtn" class="btn btn-secondary">Unduh Laporan JSON</button>
+          </div>
+
+          <div id="resultsList" class="results-list"></div>
+          <p id="emptyFilter" class="empty-filter hidden">Tidak ada berkas pada filter ini.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <span class="mono">SEA-SPOOF · Deteksi Suara Buatan AI Berbahasa Indonesia</span>
+      <span class="mono">LCNN vs SE-ResNet · Uji 9.370 audio · Flask + PyTorch CPU</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

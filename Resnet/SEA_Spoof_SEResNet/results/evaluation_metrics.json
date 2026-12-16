@@ -1,0 +1,18 @@
+{
+  "model": "SEResNet_2D",
+  "split": "evaluation",
+  "best_epoch": 3,
+  "samples_evaluated": 9370,
+  "bonafide_support": 3475,
+  "spoof_support": 5895,
+  "accuracy": 0.869157,
+  "accuracy_at_eer_threshold": 0.891462,
+  "precision_spoof": 0.957476,
+  "recall_spoof": 0.828838,
+  "f1_score_spoof": 0.888525,
+  "f1_score_macro": 0.865084,
+  "roc_auc": 0.958065,
+  "eer": 0.108528,
+  "eer_percent": 10.8528,
+  "eer_threshold": 0.288619
+}

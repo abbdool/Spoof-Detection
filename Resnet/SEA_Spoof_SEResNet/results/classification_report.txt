@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+bonafide (0)     0.7635    0.9376    0.8416      3475
+   spoof (1)     0.9575    0.8288    0.8885      5895
+
+    accuracy                         0.8692      9370
+   macro avg     0.8605    0.8832    0.8651      9370
+weighted avg     0.8855    0.8692    0.8711      9370

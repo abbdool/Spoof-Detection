@@ -1,0 +1,17 @@
+{
+  "split": "evaluation",
+  "best_epoch": 1,
+  "samples_evaluated": 9370,
+  "bonafide_support": 3475,
+  "spoof_support": 5895,
+  "accuracy": 0.876414,
+  "accuracy_at_eer_threshold": 0.877161,
+  "precision_spoof": 0.925301,
+  "recall_spoof": 0.874131,
+  "f1_score_spoof": 0.898988,
+  "f1_score_macro": 0.869917,
+  "roc_auc": 0.950882,
+  "eer": 0.122847,
+  "eer_percent": 12.2847,
+  "eer_threshold": 0.495819
+}

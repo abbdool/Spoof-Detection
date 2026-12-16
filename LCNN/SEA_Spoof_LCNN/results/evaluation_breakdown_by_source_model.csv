@@ -1,0 +1,14 @@
+label,source_model,count,acc_default_thr,acc_eer_thr,mean_prob_spoof
+bonafide,bonafide,3475,0.8803,0.8771,0.2412
+spoof,indonesian_giga2_coqui,550,0.3036,0.3164,0.4462
+spoof,indonesian_common_coqui,550,0.6418,0.6564,0.5444
+spoof,indonesian_common_f5,550,0.7818,0.7855,0.7203
+spoof,indonesian_giga2_f5,550,0.9364,0.9382,0.8356
+spoof,chatgpt_tts_flac,374,0.992,0.992,0.9585
+spoof,indonesian_giga2_vits,550,0.9964,0.9964,0.977
+spoof,heygen,374,0.9973,0.9973,0.9493
+spoof,indonesian_common_edge_tts,550,0.9982,0.9982,0.8858
+spoof,elevenlabs,374,1.0,1.0,0.9672
+spoof,indonesian_common_vits,550,1.0,1.0,0.9783
+spoof,indonesian_giga2_edge_tts,549,1.0,1.0,0.9178
+spoof,minimax,374,1.0,1.0,0.9757

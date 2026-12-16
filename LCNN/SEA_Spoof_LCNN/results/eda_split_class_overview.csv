@@ -1,0 +1,4 @@
+split,total,bonafide_count,bonafide_pct,spoof_count,spoof_pct
+train,30000,15000,50.0,15000,50.0
+validation,9379,3483,37.14,5896,62.86
+evaluation,9370,3475,37.09,5895,62.91

@@ -1,0 +1,7 @@
+label,category,count,acc_default_thr,acc_eer_thr,mean_prob_spoof
+bonafide,bonafide,3475,0.8803,0.8771,0.2412
+spoof,offline_spoof,4399,0.8322,0.8363,0.7881
+spoof,online_spoof_other,374,0.992,0.992,0.9585
+spoof,heygen_avatar,374,0.9973,0.9973,0.9493
+spoof,elevenlabs_language,374,1.0,1.0,0.9672
+spoof,minimax_language_seg_flac,374,1.0,1.0,0.9757

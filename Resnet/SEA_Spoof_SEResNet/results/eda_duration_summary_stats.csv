@@ -1,0 +1,4 @@
+group,count,min_sec,mean_sec,median_sec,p90_sec,p95_sec,max_sec
+TRAIN_ALL,30000,0.552,3.943,4.0,5.88,7.248,19.371
+TRAIN_bonafide,15000,1.224,3.864,3.696,5.568,6.264,11.4
+TRAIN_spoof,15000,0.552,4.022,4.0,6.6,8.208,19.371
